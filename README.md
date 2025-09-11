@@ -4,6 +4,8 @@ Trying [TypeScript Execute (tsx)](https://tsx.is/): The easiest way to run TypeS
 
 Also using minimal TypeScript configuration with path aliases!
 
+Learning about [Rollup](https://rollupjs.org/).
+
 ## How this project was created
 
 1. Initialize `nodejs` from blank folder
@@ -58,3 +60,43 @@ import yargs from 'yargs';
 ```
 
 Reference: <https://www.typescriptlang.org/tsconfig/#esModuleInterop>
+
+5. Install Rollup and dependencies
+
+```bash
+pnpm add -D rollup @rollup/plugin-typescript tslib
+```
+
+> [!NOTE]
+> Both `typescript` and `tslib` are peer dependencies of this plugin that need to be installed separately.
+
+Reference: <https://github.com/rollup/plugins/tree/master/packages/typescript#install>
+
+6. Add rollup configuration
+
+```mjs
+// rollup.config.mjs
+
+import typescript from '@rollup/plugin-typescript';
+import { defineConfig } from 'rollup';
+
+export default defineConfig({
+  plugins: [typescript()],
+  input: 'src/index.ts',
+  output: {
+    file: 'dist/index.js',
+    format: 'cjs',
+  },
+});
+```
+
+7. Update `package.json`
+
+```json
+{
+  "scripts": {
+    "build": "rollup --config rollup.config.mjs",
+    "preview": "node dist/index.js"
+  }
+}
+```

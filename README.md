@@ -34,6 +34,7 @@ pnpm add -D typescript tsx @types/node nodemon
 ```json
 {
   "compilerOptions": {
+    "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
@@ -41,3 +42,19 @@ pnpm add -D typescript tsx @types/node nodemon
   }
 }
 ```
+
+**with `esModuleInterop: true`**
+
+Enables as to write synthethic default imports, for example:
+
+```ts
+// ❌
+import * as yargs from 'yargs';
+import yargs = require('yargs');
+const yargs = require('yargs');
+
+// ✅
+import yargs from 'yargs';
+```
+
+Reference: <https://www.typescriptlang.org/tsconfig/#esModuleInterop>

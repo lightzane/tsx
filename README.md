@@ -35,6 +35,9 @@ pnpm add -D typescript tsx @types/node nodemon
 {
   "compilerOptions": {
     "esModuleInterop": true,
+    "noEmitOnError": true,
+    "removeComments": true,
+    "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
@@ -58,3 +61,7 @@ import yargs from 'yargs';
 ```
 
 Reference: <https://www.typescriptlang.org/tsconfig/#esModuleInterop>
+
+**with `noEmitOnError: true`**
+
+To ensure the build fails on TypeScript compilation errors

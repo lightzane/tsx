@@ -5,7 +5,8 @@
     "start": "tsx src/index.ts",
     "dev": "nodemon --exec tsx src/index.ts --watch src --ext ts,json,graphql",
     "build": "rollup --config rollup.config.mjs",
-    "preview": "node dist/index.js"
+    "preview": "node dist/index.js",
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "",
@@ -14,10 +15,16 @@
   "devDependencies": {
     "@rollup/plugin-typescript": "^12.1.4",
     "@types/node": "^24.3.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
     "nodemon": "^3.1.10",
+    "prettier": "^3.6.2",
     "rollup": "^4.50.1",
     "tslib": "^2.8.1",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2"
+  },
+  "lint-staged": {
+    "**/*": "prettier --write --ignore-unknown"
   }
 }

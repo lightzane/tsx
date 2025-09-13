@@ -54,12 +54,12 @@ Enables as to write synthethic default imports, for example:
 
 ```ts
 // ❌
-import * as yargs from 'yargs';
-import yargs = require('yargs');
-const yargs = require('yargs');
+import * as yargs from 'yargs'
+import yargs = require('yargs')
+const yargs = require('yargs')
 
 // ✅
-import yargs from 'yargs';
+import yargs from 'yargs'
 ```
 
 Reference: <https://www.typescriptlang.org/tsconfig/#esModuleInterop>
@@ -84,8 +84,8 @@ Reference: <https://github.com/rollup/plugins/tree/master/packages/typescript#in
 ```mjs
 // rollup.config.mjs
 
-import typescript from '@rollup/plugin-typescript';
-import { defineConfig } from 'rollup';
+import typescript from '@rollup/plugin-typescript'
+import { defineConfig } from 'rollup'
 
 export default defineConfig({
   plugins: [typescript()],
@@ -94,7 +94,7 @@ export default defineConfig({
     file: 'dist/index.js',
     format: 'cjs',
   },
-});
+})
 ```
 
 7. Update `package.json`
@@ -106,4 +106,40 @@ export default defineConfig({
     "preview": "node dist/index.js"
   }
 }
+```
+
+7. Install code quality tools
+
+Install [`husky`](https://typicode.github.io/husky/) (for Git hooks), [`prettier`](https://prettier.io/) (for code formatting), and [`lint-staged`](https://github.com/lint-staged/lint-staged) (to run linters on staged files) as dev dependencies
+
+```bash
+pnpm add -D husky prettier lint-staged
+```
+
+8. `husky init` recommended
+
+```bash
+npx husky init
+```
+
+9. Add the following to `package.json`
+
+```json
+{
+  "lint-staged": {
+    "**/*": "prettier --write --ignore-unknown"
+  }
+}
+```
+
+(Optional) Create prettier configuration. (see [`.prettierrc`](./.prettierrc))
+
+10. Create / update `.husky/pre-commit`
+
+```bash
+# .husky/pre-commit
+
+npx lint-staged
+# pnpm test
+pnpm build
 ```
